@@ -66,4 +66,4 @@ The menu remains open after each organization operation, so you can choose anoth
 | [`folderRepository.py`](folderRepository.py) | Reads the top-level contents of a folder and stores each file as a `FileInfo` object. | Used by `FileService` during initialization to build the list of files to organize. |
 | [`fileData.py`](fileData.py) | Defines the `FileInfo` data model and getters for a file's name, path, size, modification time, and extension. | Used by `FolderRepository`, `FileService`, and the sorting strategies. |
 | [`strategy.py`](strategy.py) | Implements the Strategy pattern for sorting files by extension, size, or modification time. | Used by `FileService` to select and execute a sorting strategy before moving the files. |
-| [`dummy_folder/`](dummy_folder/) | Contains sample files and folders for testing the organizer. | Enter `dummy_folder` as the folder path to try the application on test data. |
+| [`dummy_folder/`](dummy_folder/) | Contains sample files and for testing the organizer. | Enter `dummy_folder` as the folder path to try the application on test data. |
