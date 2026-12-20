@@ -1,6 +1,9 @@
 import os
 import shutil
+
+#Callable not used at runtime and is a type hint as to what that function parameter should hold and what the function returns.
 from collections.abc import Callable
+
 from datetime import datetime
 
 import folderRepository, strategy
@@ -9,8 +12,8 @@ from fileData import FileInfo
 
 #prepopulate
 class FileService:
-    SMALL_FILE_LIMIT = 1024 * 1024
-    MEDIUM_FILE_LIMIT = 100 * 1024 * 1024
+    SMALL_FILE_LIMIT = 1024 * 1024 #1 MB
+    MEDIUM_FILE_LIMIT = 100 * 1024 * 1024 # 100 MB
 
     def __init__(self, userEnteredPath):
         self.path = userEnteredPath
@@ -29,9 +32,9 @@ class FileService:
     def rename_file(self, fileName):
         was_found = False
         for file in os.listdir(self.path):
-            if file == fileName:
+            old_path = os.path.join(self.path, file)
+            if file == fileName and os.path.isfile(old_path):
                 newName = str(input("File found! Enter new file name: "))
-                old_path = os.path.join(self.path, file)  # source
                 new_path = os.path.join(self.path, newName)  # destination
                 os.rename(old_path, new_path)
                 was_found = True  # lets us know we have completed the task and we can print success message
@@ -43,23 +46,18 @@ class FileService:
         else:
             print("File not found in folder.")
 
-    def _move_files_into(
-        self, destination_for_file: Callable[[FileInfo], str]
-    ) -> None:
+    def _move_files_into(self, destination_for_file: Callable[[FileInfo], str]) -> None:
         for file_info in self.repo.files:
             source_path = file_info.getFilePath()
-            destination_folder = os.path.join(
-                self.path, destination_for_file(file_info)
-            )
-            os.makedirs(destination_folder, exist_ok=True)
+            destination_folder = os.path.join(self.path, destination_for_file(file_info)) #file path we want to send the file to
 
-            destination_path = os.path.join(
-                destination_folder, file_info.getFileName()
-            )
-            if os.path.abspath(source_path) != os.path.abspath(destination_path):
+            os.makedirs(destination_folder, exist_ok=True) #create directory is one doesn't exist
+            destination_path = os.path.join(destination_folder, file_info.getFileName()) #join file into the correct file path
+
+            if os.path.abspath(source_path) != os.path.abspath(destination_path): #checks if the file that I want to move is already in the correct path
                 original_path = destination_path
                 suffix = 1
-                while os.path.lexists(destination_path):
+                while os.path.lexists(destination_path): #while a certain file name exists, change the suffix
                     name, extension = os.path.splitext(original_path)
                     destination_path = f"{name} ({suffix}){extension}"
                     suffix += 1

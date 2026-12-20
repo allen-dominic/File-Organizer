@@ -12,7 +12,7 @@ class FolderRepository:
         for filename in os.listdir(self.path):
             file_info = FileInfo()
             file_path = os.path.join(self.path, filename)
-            if os.path.isdir(file_path):
+            if not os.path.isfile(file_path):
                 continue
 
             file_extension = os.path.splitext(filename)[1].lower().strip('.')
